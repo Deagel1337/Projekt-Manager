@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <stdbool.h>
 
 // Das Programm soll die folgenden Ziele erreichen:
@@ -14,22 +15,47 @@ typedef struct Project {
 	char *pfad;
 } Project;
 
+typedef enum Command {
+	CMD_ADD = 0,
+	CMD_DELETE = 1,
+	CMD_LS = 2
+} Command;
+
 bool add_project(const Project *p) {
 	return false;
 } 
 
 void print_help() {
-	printf("Keine Argumente angegeben\nBitte einer der folgenden Funktion auswählen");
-	printf("- add\n- delete\n- ls");
+	printf("Keine Argumente angegeben\nBitte einer der folgenden Funktion auswählen\n");
+	printf("- [0] add\n- [1] delete\n- [2] ls");
 
 
 }
 
-int main(int argc, char *argv[]) {
-	if(argc <= 1) {
+int main(int argc, char **argv) {
+	if(argc <= 1 || argc > 2) {
 		print_help();
 		return 1;
 	}
+
+	// Argument überprüfen
+	int numericArgument = atoi(argv[1]);
+	switch((int) numericArgument) {
+		case CMD_ADD:
+			printf("Add ausgewählt\n");
+			printf("Nicht implementiert\n");
+			break;
+		case CMD_DELETE:
+			printf("Delete ausgewählt\n");
+			printf("Nicht implementiert\n");
+			break;
+		case CMD_LS:
+			printf("Ls ausgewählt\n");
+			printf("Nicht implementiert\n");
+			break;
+	}
+	
+
 	return 0;
 }
 

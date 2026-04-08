@@ -43,7 +43,15 @@ int main(int argc, char **argv) {
 	switch((int) numericArgument) {
 		case CMD_ADD:
 			printf("Add ausgewählt\n");
-			printf("Nicht implementiert\n");
+			Project p;
+			p.name="ebs";
+			p.pfad="test";	
+			
+			if(add_project(&p)) {
+				printf("Der Projekteintrag wurde erfolgreich hinzugefügt\n");
+			} else {
+				printf("Das Einfügen des Projekts ist Fehlgeschlagen\n");
+			}
 			break;
 		case CMD_DELETE:
 			printf("Delete ausgewählt\n");

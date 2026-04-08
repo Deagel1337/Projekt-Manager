@@ -21,9 +21,10 @@ typedef struct Project {
 } Project;
 
 typedef enum Command {
-	CMD_ADD = 0,
-	CMD_DELETE = 1,
-	CMD_LS = 2
+	CMD_ADD,
+	CMD_DELETE,
+	CMD_LS,
+	CMD_UNKNOWN
 } Command;
 
 static Project projects[MAX_PROJECTS];
@@ -133,6 +134,15 @@ bool save_storage_to_file(void) {
 	return true;
 }
 
+Command parse_command(const char *arg) {
+	if(strcmp(arg, "add") == 0) return CMD_ADD;
+	if(strcmp(arg, "delete") == 0) return CMD_DELETE;
+	if(strcmp(arg, "ls") == 0) return CMD_LS;
+
+
+	return CMD_UNKNOWN;
+}
+
 int main(int argc, char **argv) {
 	if(argc <= 1 || argc > 2) {
 		print_help();
@@ -143,10 +153,10 @@ int main(int argc, char **argv) {
 		printf("Beim Laden der Datei ist ein Fehler aufgetreten!");
 		return 1;
 	}
-	
-	// Argument überprüfen
-	int numericArgument = atoi(argv[1]);
-	switch((int) numericArgument) {
+
+	Command cmd = parse_command(argv[1]);
+
+	switch(cmd) {
 		case CMD_ADD:
 			printf("Add ausgewählt\n");
 			Project p;

@@ -1,21 +1,19 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
-
+#include <string.h>
 #define MAX_PROJECTS 10
 
 // Das Programm soll die folgenden Ziele erreichen:
 // 1. Es soll den Projektnamen und den Pfad zum Projekt, sowie eine Notiz speichern können
-// 2. Es soll zum Projekt wechseln können
-// 3. Es muss Persistent sein, also Die Daten in einem eigenen Format spichern
-// 3.1 Dafür sollen die folgenden Funktionen implementiert werden:
-// 3.1.1 save_project_to_file
-// 3.1.2 load_file
-// 3.1.3 delete_project_from_file
-// 4. Das Format für die Speicherung sieht wie gefolgt aus:// <name>|<pfad> z. B. ebs-master|/home/user/<user>/ebs
+// 2. Es muss Persistent sein, also Die Daten in einem eigenen Format spichern
+// 2.1 Dafür sollen die folgenden Funktionen implementiert werden:
+// 2.1.1 load_storage_from_file 
+// 2.1.2 save_storage_to_file
+// 3. Das Format für die Speicherung sieht wie gefolgt aus:// <name>|<pfad> z. B. ebs-master|/home/user/<user>/ebs
 // Die | Pipe ist das Trennzeichen
-// 5. Es soll Projekte aus der Liste entnehmen können
-// 6. Eine Path-Validierung einbauen
+// 4. Es soll Projekte aus der Liste entnehmen können
+// 5. Eine Path-Validierung einbauen
 
 typedef struct Project {
 	char name[100];
@@ -35,6 +33,7 @@ bool add_project(Project *p) {
 	if(!p) return false;
 	if(projectCount < 0 || projectCount >= MAX_PROJECTS) {
 		printf("Keine Projekte können mehr hinzugefügt werden\n");
+		return false;
 	}
 	projects[projectCount++] = *p;		
 	return true;
@@ -60,12 +59,91 @@ void get_project_input(Project *p) {
 	scanf("%s",p->path);
 }
 
+bool load_storage_from_file(void) {
+	FILE* fptr;
+	char *fileName = ".projects.proj";
+	
+	projectCount = 0;
+
+	fptr = fopen(fileName, "r");
+
+	if(fptr == NULL) {
+		fptr = fopen(fileName, "w");
+		if(fptr == NULL) {
+			printf("Die Datei konnte nicht geöffnet werden\n");
+			return false;
+		}
+		printf("Eine neue Datei wurde erstellt");	
+		fclose(fptr);
+		return true;
+	}
+	
+
+	// Hier wird der Inhalt der Datei in den static storage geladen
+	char line[100];
+
+	while(fgets(line, sizeof(line), fptr)) {
+		if(projectCount >= MAX_PROJECTS) {
+		 printf("Warnung! Die maximale Anzahl an Projekten wurde erreicht!");
+		 	fclose(fptr);
+			return false;
+		}
+
+		line[strcspn(line, "\n")] = 0;
+		
+		char *name = strtok(line, "|");
+		char *path = strtok(NULL, "|");
+		
+		if(name && path) {
+			strcpy(projects[projectCount].name, name);
+			strcpy(projects[projectCount].path, path);		
+			projectCount++;
+		}
+	}
+
+	fclose(fptr);
+	return true;
+}
+
+bool save_storage_to_file(void) {
+	if(projectCount > MAX_PROJECTS) {
+		printf("Maximale Anzahl an Projekten erreicht!");
+		return false;
+	}
+
+	FILE *fptr;
+	char *fileName = ".projects.proj";
+
+	fptr = fopen(fileName, "w");
+
+	if(fptr == NULL) {
+		printf("Die Datei konnte nicht geöffnet werden!");
+		return false;
+	}
+
+	char line[100];
+	
+	for(int i = 0; i < projectCount; i++) {
+		char* name = projects[i].name;
+		char* path = projects[i].path;
+		fprintf(fptr, "%s|%s\n", name, path);
+	}
+
+	fclose(fptr);
+	return true;
+}
+
 int main(int argc, char **argv) {
 	if(argc <= 1 || argc > 2) {
 		print_help();
 		return 1;
 	}
 
+	if(!load_storage_from_file()) {
+		printf("Beim Laden der Datei ist ein Fehler aufgetreten!");
+		return 1;
+	}
+	
 	// Argument überprüfen
 	int numericArgument = atoi(argv[1]);
 	switch((int) numericArgument) {
@@ -74,10 +152,12 @@ int main(int argc, char **argv) {
 			Project p;
 			get_project_input(&p);
 			if(add_project(&p)) {
-				printf("Der Projekteintrag wurde erfolgreich hinzugefügt\n");
-				list_projects();
-			} else {
-				printf("Das Einfügen des Projekts ist Fehlgeschlagen\n");
+    				if (save_storage_to_file()) {
+        printf("Der Projekteintrag wurde erfolgreich hinzugefügt\n");
+    				} else {
+        				printf("Speichern fehlgeschlagen\n");
+			    	}
+			    	list_projects();
 			}
 			break;
 		case CMD_DELETE:

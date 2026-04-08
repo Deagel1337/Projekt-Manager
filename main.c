@@ -14,7 +14,7 @@
 
 typedef struct Project {
 	char *name;
-	char *pfad;
+	char *path;
 } Project;
 
 typedef enum Command {
@@ -27,14 +27,20 @@ static Project projects[MAX_PROJECTS];
 static int projectCount = 0;
 
 bool add_project(Project *p) {
-	if(!p || 
-	   projectCount <= 0 && 
-	   projectCount + 1 >= MAX_PROJECTS
-		) 	
-		return false;
-	projects[++projectCount] = *p;		
+	if(!p) return false;
+	if(projectCount < 0 || projectCount >= MAX_PROJECTS) {
+		printf("Keine Projekte können mehr hinzugefügt werden\n");
+	}
+	projects[projectCount++] = *p;		
 	return true;
 } 
+
+void list_projects() {
+	printf("Projektlistenausgabe\n");
+	for(int i = 0; i < projectCount; i++) {
+		printf("[%i] %s | %s\n", i, projects[i].name, projects[i].path);
+	}
+}
 
 void print_help() {
 	printf("Keine Argumente angegeben\nBitte einer der folgenden Funktion auswählen\n");
@@ -56,10 +62,11 @@ int main(int argc, char **argv) {
 			printf("Add ausgewählt\n");
 			Project p;
 			p.name="ebs";
-			p.pfad="test";	
+			p.path="test";	
 			
 			if(add_project(&p)) {
 				printf("Der Projekteintrag wurde erfolgreich hinzugefügt\n");
+				list_projects();
 			} else {
 				printf("Das Einfügen des Projekts ist Fehlgeschlagen\n");
 			}
@@ -70,7 +77,7 @@ int main(int argc, char **argv) {
 			break;
 		case CMD_LS:
 			printf("Ls ausgewählt\n");
-			printf("Nicht implementiert\n");
+			list_projects();
 			break;
 	}
 	

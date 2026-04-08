@@ -11,10 +11,11 @@
 // 4. Das Format für die Speicherung sieht wie gefolgt aus:// <name>|<pfad> z. B. ebs-master|/home/user/<user>/ebs
 // Die | Pipe ist das Trennzeichen
 // 5. Es soll Projekte aus der Liste entnehmen können
+// 6. Eine Path-Validierung einbauen
 
 typedef struct Project {
-	char *name;
-	char *path;
+	char name[100];
+	char path[100];
 } Project;
 
 typedef enum Command {
@@ -46,7 +47,13 @@ void print_help() {
 	printf("Keine Argumente angegeben\nBitte einer der folgenden Funktion auswählen\n");
 	printf("- [0] add\n- [1] delete\n- [2] ls");
 
+}
 
+void get_project_input(Project *p) {
+	printf("Den Namen des Projekts eingeben\n");
+	scanf("%s",p->name);
+	printf("Den Pfad des Projekts eingeben\n");
+	scanf("%s",p->path);
 }
 
 int main(int argc, char **argv) {
@@ -61,9 +68,7 @@ int main(int argc, char **argv) {
 		case CMD_ADD:
 			printf("Add ausgewählt\n");
 			Project p;
-			p.name="ebs";
-			p.path="test";	
-			
+			get_project_input(&p);
 			if(add_project(&p)) {
 				printf("Der Projekteintrag wurde erfolgreich hinzugefügt\n");
 				list_projects();

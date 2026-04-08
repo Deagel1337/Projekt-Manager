@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <stdbool.h>
 
+#define MAX_PROJECTS 10
+
 // Das Programm soll die folgenden Ziele erreichen:
 // 1. Es soll den Projektnamen und den Pfad zum Projekt, sowie eine Notiz speichern können
 // 2. Es soll zum Projekt wechseln können
@@ -21,8 +23,17 @@ typedef enum Command {
 	CMD_LS = 2
 } Command;
 
-bool add_project(const Project *p) {
-	return false;
+static Project projects[MAX_PROJECTS];
+static int projectCount = 0;
+
+bool add_project(Project *p) {
+	if(!p || 
+	   projectCount <= 0 && 
+	   projectCount + 1 >= MAX_PROJECTS
+		) 	
+		return false;
+	projects[++projectCount] = *p;		
+	return true;
 } 
 
 void print_help() {

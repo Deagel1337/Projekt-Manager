@@ -8,6 +8,10 @@
 // 1. Es soll den Projektnamen und den Pfad zum Projekt, sowie eine Notiz speichern können
 // 2. Es soll zum Projekt wechseln können
 // 3. Es muss Persistent sein, also Die Daten in einem eigenen Format spichern
+// 3.1 Dafür sollen die folgenden Funktionen implementiert werden:
+// 3.1.1 save_project_to_file
+// 3.1.2 load_file
+// 3.1.3 delete_project_from_file
 // 4. Das Format für die Speicherung sieht wie gefolgt aus:// <name>|<pfad> z. B. ebs-master|/home/user/<user>/ebs
 // Die | Pipe ist das Trennzeichen
 // 5. Es soll Projekte aus der Liste entnehmen können
@@ -85,9 +89,7 @@ int main(int argc, char **argv) {
 			list_projects();
 			break;
 	}
-	
 
 	return 0;
 }
-
 

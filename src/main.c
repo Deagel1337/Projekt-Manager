@@ -221,36 +221,39 @@ int main(int argc, char **argv) {
 	}
 
 	switch(cmd) {
-		case CMD_ADD:
-			Project p;
-			
-			// Setzt die Felder des Projekts mit Benutzereingaben
-			get_project_input(&p);
+		case CMD_ADD: {
+				Project p;
+				
+				// Setzt die Felder des Projekts mit Benutzereingaben
+				get_project_input(&p);
 
-			if(add_project(&p)) {
-    				if (save_storage_to_file()) {
-				        printf("Der Projekteintrag wurde erfolgreich hinzugefügt\n");
-    				} else {
-        				printf("Speichern fehlgeschlagen\n");
-			    	}
-			}
-			break;
-		case CMD_DELETE:
-			char *name = argv[2];
-			if(name == NULL) {
-				printf("Bitte den Namen des Projekts mitgeben\n");
-				return -1;
-			}
-			
-			if(delete_project_from_storage(name)) {
-				printf("Das Projekt %s wurde vom Storage entfernt\n", name);
-			} else {
-				printf("Das Projekt %s wurde im Storage nicht gefunden\n", name);
-			}
-			break;
-		case CMD_LS:
+				if(add_project(&p)) {
+						if (save_storage_to_file()) {
+							printf("Der Projekteintrag wurde erfolgreich hinzugefügt\n");
+						} else {
+							printf("Speichern fehlgeschlagen\n");
+						}
+				}
+				break;
+		}
+		case CMD_DELETE: {
+				char *name = argv[2];
+				if(name == NULL) {
+					printf("Bitte den Namen des Projekts mitgeben\n");
+					return -1;
+				}
+				
+				if(delete_project_from_storage(name)) {
+					printf("Das Projekt %s wurde vom Storage entfernt\n", name);
+				} else {
+					printf("Das Projekt %s wurde im Storage nicht gefunden\n", name);
+				}
+				break;
+		}
+		case CMD_LS: {
 			list_projects();
 			break;
+		}
 		case CMD_UNKNOWN:
 			return 1;
 	}

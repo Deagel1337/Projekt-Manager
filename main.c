@@ -10,10 +10,13 @@
 // 2.1 [x] Dafür sollen die folgenden Funktionen implementiert werden:
 // 2.1.1 [x] load_storage_from_file 
 // 2.1.2 [x] save_storage_to_file
-// 3. [x] Das Format für die Speicherung sieht wie gefolgt aus:// <name>|<pfad> z. B. ebs-master|/home/user/<user>/ebs
+// 3. [x] Das Format für die Speicherung sieht wie gefolgt aus: <name>|<pfad> z. B. ebs-master|/home/user/<user>/ebs
 // 4. [x] Die | Pipe ist das Trennzeichen
 // 5. [x] Es soll Projekte aus der Liste entnehmen können
 // 6. [ ] Eine Path-Validierung einbauen
+// 7. [ ] Eintrag bearbeiten
+// 8. [ ] Bei add kann man noch --name und --path hinzufügen, damit können Skripte von außen auf die Funktion zugreifen
+// 9. [ ] Projekte sollte man auch über die ID löschen
 
 typedef struct Project {
 	char name[100];
@@ -28,15 +31,15 @@ typedef enum Command {
 } Command;
 
 static Project projects[MAX_PROJECTS];
-static int projectCount = 0;
+static int project_count = 0;
 
 bool add_project(Project *p) {
 	if(!p) return false;
-	if(projectCount < 0 || projectCount >= MAX_PROJECTS) {
+	if(project_count < 0 || project_count >= MAX_PROJECTS) {
 		printf("Keine Projekte können mehr hinzugefügt werden\n");
 		return false;
 	}
-	projects[projectCount++] = *p;		
+	projects[project_count++] = *p;		
 	return true;
 } 
 
@@ -44,7 +47,7 @@ void set_dynamic_table_width(int *max_name, int *max_path) {
 	*max_name = 4;
 	*max_path = 4;
 
-	for(int i = 0; i < projectCount; i++) {
+	for(int i = 0; i < project_count; i++) {
 		int name_len = strlen(projects[i].name);
 		int path_len = strlen(projects[i].path);
 
@@ -64,7 +67,7 @@ void list_projects() {
 	
 	printf("%-5s %-*s %-*s\n", "ID", max_name, "NAME", max_path, "PATH");
 
-	for (int i = 0; i < projectCount; i++) {
+	for (int i = 0; i < project_count; i++) {
     		printf("%-5d %-*s %-*s\n",
            		i,
            		max_name, 
@@ -96,14 +99,14 @@ void get_project_input(Project *p) {
 
 bool load_storage_from_file(void) {
 	FILE* fptr;
-	char *fileName = ".projects.proj";
+	char *file_name = ".projects.proj";
 	
-	projectCount = 0;
+	project_count = 0;
 
-	fptr = fopen(fileName, "r");
+	fptr = fopen(file_name, "r");
 
 	if(fptr == NULL) {
-		fptr = fopen(fileName, "w");
+		fptr = fopen(file_name, "w");
 		if(fptr == NULL) {
 			printf("Die Datei konnte nicht geöffnet werden\n");
 			return false;
@@ -118,7 +121,7 @@ bool load_storage_from_file(void) {
 	char line[100];
 
 	while(fgets(line, sizeof(line), fptr)) {
-		if(projectCount >= MAX_PROJECTS) {
+		if(project_count >= MAX_PROJECTS) {
 		 printf("Warnung! Die maximale Anzahl an Projekten wurde erreicht!");
 		 	fclose(fptr);
 			return false;
@@ -130,9 +133,9 @@ bool load_storage_from_file(void) {
 		char *path = strtok(NULL, "|");
 		
 		if(name && path) {
-			strcpy(projects[projectCount].name, name);
-			strcpy(projects[projectCount].path, path);		
-			projectCount++;
+			strcpy(projects[project_count].name, name);
+			strcpy(projects[project_count].path, path);		
+			project_count++;
 		}
 	}
 
@@ -141,22 +144,22 @@ bool load_storage_from_file(void) {
 }
 
 bool save_storage_to_file(void) {
-	if(projectCount > MAX_PROJECTS) {
+	if(project_count > MAX_PROJECTS) {
 		printf("Maximale Anzahl an Projekten erreicht!");
 		return false;
 	}
 
 	FILE *fptr;
-	char *fileName = ".projects.proj";
+	char *file_name = ".projects.proj";
 
-	fptr = fopen(fileName, "w");
+	fptr = fopen(file_name, "w");
 
 	if(fptr == NULL) {
 		printf("Die Datei konnte nicht geöffnet werden!");
 		return false;
 	}
 	
-	for(int i = 0; i < projectCount; i++) {
+	for(int i = 0; i < project_count; i++) {
 		char* name = projects[i].name;
 		char* path = projects[i].path;
 		fprintf(fptr, "%s|%s\n", name, path);
@@ -169,19 +172,19 @@ bool save_storage_to_file(void) {
 bool delete_project_from_storage(char* name) {
 	// Index finden
 	int i = 0;
-	while(i < projectCount && strcmp(projects[i].name,name)) {
+	while(i < project_count && strcmp(projects[i].name,name)) {
 		i++;
 	}
 
-	if(i == projectCount) {
+	if(i == project_count) {
 		return false;
 	}
 
-	for(int j = i; j < projectCount - 1; j++) {
+	for(int j = i; j < project_count - 1; j++) {
 		projects[j] = projects[j + 1];
 	}
 
-	projectCount--;
+	project_count--;
 
 	save_storage_to_file();
 

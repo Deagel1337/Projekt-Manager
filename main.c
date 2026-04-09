@@ -17,6 +17,7 @@
 // 7. [ ] Eintrag bearbeiten
 // 8. [ ] Bei add kann man noch --name und --path hinzufügen, damit können Skripte von außen auf die Funktion zugreifen
 // 9. [ ] Projekte sollte man auch über die ID löschen
+// 10. [ ] Eine Hilfefunktion für jede cmd implementieren
 
 typedef struct Project {
 	char name[100];
@@ -222,14 +223,16 @@ int main(int argc, char **argv) {
 	switch(cmd) {
 		case CMD_ADD:
 			Project p;
+			
+			// Setzt die Felder des Projekts mit Benutzereingaben
 			get_project_input(&p);
+
 			if(add_project(&p)) {
     				if (save_storage_to_file()) {
 				        printf("Der Projekteintrag wurde erfolgreich hinzugefügt\n");
     				} else {
         				printf("Speichern fehlgeschlagen\n");
 			    	}
-			    	list_projects();
 			}
 			break;
 		case CMD_DELETE:

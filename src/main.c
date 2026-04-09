@@ -1,7 +1,7 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <stdbool.h>
 #include <string.h>
+
 #define MAX_PROJECTS 10
 
 // Das Programm soll die folgenden Ziele erreichen:
@@ -112,7 +112,7 @@ bool load_storage_from_file(void) {
 			printf("Die Datei konnte nicht geöffnet werden\n");
 			return false;
 		}
-		printf("Eine neue Datei wurde erstellt");	
+		printf("Eine neue Datei wurde erstellt\n");	
 		fclose(fptr);
 		return true;
 	}
@@ -123,7 +123,7 @@ bool load_storage_from_file(void) {
 
 	while(fgets(line, sizeof(line), fptr)) {
 		if(project_count >= MAX_PROJECTS) {
-		 printf("Warnung! Die maximale Anzahl an Projekten wurde erreicht!");
+		 printf("Warnung! Die maximale Anzahl an Projekten wurde erreicht!\n");
 		 	fclose(fptr);
 			return false;
 		}
@@ -146,7 +146,7 @@ bool load_storage_from_file(void) {
 
 bool save_storage_to_file(void) {
 	if(project_count > MAX_PROJECTS) {
-		printf("Maximale Anzahl an Projekten erreicht!");
+		printf("Maximale Anzahl an Projekten erreicht!\n");
 		return false;
 	}
 
@@ -156,7 +156,7 @@ bool save_storage_to_file(void) {
 	fptr = fopen(file_name, "w");
 
 	if(fptr == NULL) {
-		printf("Die Datei konnte nicht geöffnet werden!");
+		printf("Die Datei konnte nicht geöffnet werden!\n");
 		return false;
 	}
 	
@@ -216,7 +216,7 @@ int main(int argc, char **argv) {
 	}
 
 	if(!load_storage_from_file()) {
-		printf("Beim Laden der Datei ist ein Fehler aufgetreten!");
+		printf("Beim Laden der Datei ist ein Fehler aufgetreten!\n");
 		return 1;
 	}
 
@@ -243,9 +243,9 @@ int main(int argc, char **argv) {
 			}
 			
 			if(delete_project_from_storage(name)) {
-				printf("Das Projekt %s wurde vom Storage entfernt", name);
+				printf("Das Projekt %s wurde vom Storage entfernt\n", name);
 			} else {
-				printf("Das Projekt %s wurde im Storage nicht gefunden", name);
+				printf("Das Projekt %s wurde im Storage nicht gefunden\n", name);
 			}
 			break;
 		case CMD_LS:

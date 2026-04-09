@@ -12,7 +12,7 @@
 // 2.1.2 [x] save_storage_to_file
 // 3. [x] Das Format für die Speicherung sieht wie gefolgt aus:// <name>|<pfad> z. B. ebs-master|/home/user/<user>/ebs
 // 4. [x] Die | Pipe ist das Trennzeichen
-// 5. [ ] Es soll Projekte aus der Liste entnehmen können
+// 5. [x] Es soll Projekte aus der Liste entnehmen können
 // 6. [ ] Eine Path-Validierung einbauen
 
 typedef struct Project {
@@ -155,8 +155,6 @@ bool save_storage_to_file(void) {
 		printf("Die Datei konnte nicht geöffnet werden!");
 		return false;
 	}
-
-	char line[100];
 	
 	for(int i = 0; i < projectCount; i++) {
 		char* name = projects[i].name;
@@ -191,6 +189,7 @@ bool delete_project_from_storage(char* name) {
 }
 
 Command parse_command(const char *arg) {
+	if(arg == NULL) return CMD_UNKNOWN;
 	if(strcmp(arg, "add") == 0) return CMD_ADD;
 	if(strcmp(arg, "delete") == 0) return CMD_DELETE;
 	if(strcmp(arg, "ls") == 0) return CMD_LS;
@@ -200,14 +199,15 @@ Command parse_command(const char *arg) {
 }
 
 int main(int argc, char **argv) {
+	if(argc == 1) {
+		print_help();
+		return 1;
+	}
+
 	Command cmd = parse_command(argv[1]);
 
 	if(cmd == CMD_DELETE && argc > 3) {
 		print_delete_help();
-		return 1;
-	}
-	else if(argc <= 1 ) {
-		print_help();
 		return 1;
 	}
 
@@ -245,6 +245,8 @@ int main(int argc, char **argv) {
 		case CMD_LS:
 			list_projects();
 			break;
+		case CMD_UNKNOWN:
+			return 1;
 	}
 
 	return 0;

@@ -5,15 +5,15 @@
 #define MAX_PROJECTS 10
 
 // Das Programm soll die folgenden Ziele erreichen:
-// 1. Es soll den Projektnamen und den Pfad zum Projekt, sowie eine Notiz speichern können
-// 2. Es muss Persistent sein, also Die Daten in einem eigenen Format spichern
-// 2.1 Dafür sollen die folgenden Funktionen implementiert werden:
-// 2.1.1 load_storage_from_file 
-// 2.1.2 save_storage_to_file
-// 3. Das Format für die Speicherung sieht wie gefolgt aus:// <name>|<pfad> z. B. ebs-master|/home/user/<user>/ebs
-// Die | Pipe ist das Trennzeichen
-// 4. Es soll Projekte aus der Liste entnehmen können
-// 5. Eine Path-Validierung einbauen
+// 1. [x] Es soll den Projektnamen und den Pfad zum Projekt, sowie eine Notiz speichern können
+// 2. [x] Es muss Persistent sein, also Die Daten in einem eigenen Format spichern
+// 2.1 [x] Dafür sollen die folgenden Funktionen implementiert werden:
+// 2.1.1 [x] load_storage_from_file 
+// 2.1.2 [x] save_storage_to_file
+// 3. [x] Das Format für die Speicherung sieht wie gefolgt aus:// <name>|<pfad> z. B. ebs-master|/home/user/<user>/ebs
+// 4. [x] Die | Pipe ist das Trennzeichen
+// 5. [ ] Es soll Projekte aus der Liste entnehmen können
+// 6. [ ] Eine Path-Validierung einbauen
 
 typedef struct Project {
 	char name[100];
@@ -40,17 +40,51 @@ bool add_project(Project *p) {
 	return true;
 } 
 
-void list_projects() {
-	printf("Projektlistenausgabe\n");
+void set_dynamic_table_width(int *max_name, int *max_path) {
+	*max_name = 4;
+	*max_path = 4;
+
 	for(int i = 0; i < projectCount; i++) {
-		printf("[%i] %s | %s\n", i, projects[i].name, projects[i].path);
+		int name_len = strlen(projects[i].name);
+		int path_len = strlen(projects[i].path);
+
+		if(name_len > *max_name) *max_name = name_len;
+		if(path_len > *max_path ) *max_path = path_len;
+	}
+}
+
+void list_projects() {
+	int max_name, max_path;
+	
+	set_dynamic_table_width(&max_name, &max_path);
+	
+	if(max_name == 0 && max_path == 0) {
+		printf("Beim setzen der dynamischen Breite der Tabelle ist ein Fehler aufgetreten");
+	} 
+	
+	printf("%-5s %-*s %-*s\n", "ID", max_name, "NAME", max_path, "PATH");
+
+	for (int i = 0; i < projectCount; i++) {
+    		printf("%-5d %-*s %-*s\n",
+           		i,
+           		max_name, 
+			projects[i].name,
+        	   	max_path, 
+			projects[i].path
+			);
 	}
 }
 
 void print_help() {
-	printf("Keine Argumente angegeben\nBitte einer der folgenden Funktion auswählen\n");
-	printf("- [0] add\n- [1] delete\n- [2] ls");
+    printf("Benutzung: proj <command>\n\n");
+    printf("Befehle:\n");
+    printf("  add      Speichert den Projektnamen und den Pfad\n");
+    printf("  delete   Löscht den Projekteintrag\n");
+    printf("  ls       Zeigt alle Einträge\n");
+}
 
+void print_delete_help() {
+	printf("Benutzung: delete <project_name>\n\n");
 }
 
 void get_project_input(Project *p) {
@@ -134,6 +168,28 @@ bool save_storage_to_file(void) {
 	return true;
 }
 
+bool delete_project_from_storage(char* name) {
+	// Index finden
+	int i = 0;
+	while(i < projectCount && strcmp(projects[i].name,name)) {
+		i++;
+	}
+
+	if(i == projectCount) {
+		return false;
+	}
+
+	for(int j = i; j < projectCount - 1; j++) {
+		projects[j] = projects[j + 1];
+	}
+
+	projectCount--;
+
+	save_storage_to_file();
+
+	return true;
+}
+
 Command parse_command(const char *arg) {
 	if(strcmp(arg, "add") == 0) return CMD_ADD;
 	if(strcmp(arg, "delete") == 0) return CMD_DELETE;
@@ -144,7 +200,13 @@ Command parse_command(const char *arg) {
 }
 
 int main(int argc, char **argv) {
-	if(argc <= 1 || argc > 2) {
+	Command cmd = parse_command(argv[1]);
+
+	if(cmd == CMD_DELETE && argc > 3) {
+		print_delete_help();
+		return 1;
+	}
+	else if(argc <= 1 ) {
 		print_help();
 		return 1;
 	}
@@ -154,16 +216,13 @@ int main(int argc, char **argv) {
 		return 1;
 	}
 
-	Command cmd = parse_command(argv[1]);
-
 	switch(cmd) {
 		case CMD_ADD:
-			printf("Add ausgewählt\n");
 			Project p;
 			get_project_input(&p);
 			if(add_project(&p)) {
     				if (save_storage_to_file()) {
-        printf("Der Projekteintrag wurde erfolgreich hinzugefügt\n");
+				        printf("Der Projekteintrag wurde erfolgreich hinzugefügt\n");
     				} else {
         				printf("Speichern fehlgeschlagen\n");
 			    	}
@@ -171,11 +230,19 @@ int main(int argc, char **argv) {
 			}
 			break;
 		case CMD_DELETE:
-			printf("Delete ausgewählt\n");
-			printf("Nicht implementiert\n");
+			char *name = argv[2];
+			if(name == NULL) {
+				printf("Bitte den Namen des Projekts mitgeben\n");
+				return -1;
+			}
+			
+			if(delete_project_from_storage(name)) {
+				printf("Das Projekt %s wurde vom Storage entfernt", name);
+			} else {
+				printf("Das Projekt %s wurde im Storage nicht gefunden", name);
+			}
 			break;
 		case CMD_LS:
-			printf("Ls ausgewählt\n");
 			list_projects();
 			break;
 	}

@@ -1,0 +1,24 @@
+.projects.proj
+
+# Compiled binaries
+main
+project
+*.out
+*.exe
+
+# Object & dependency files
+*.o
+*.d
+
+# Libraries
+*.a
+*.so
+*.dylib
+
+# Build directories
+build/
+dist/
+bin/
+
+# Core dumps
+core

@@ -12,6 +12,7 @@ typedef struct Project {
 
 extern Project projects[MAX_PROJECTS];
 extern int project_count;
+
 bool add_project(Project *p);
 void get_project_input(Project *p);
 bool load_storage_from_file(void);

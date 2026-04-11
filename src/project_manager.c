@@ -2,11 +2,9 @@
 #include <string.h>
 #include <stdio.h>
 #include "../include/project_manager.h"
-#include "../include/command.h"
+
 Project projects[MAX_PROJECTS];
 int project_count = 0;
-
-
 
 bool add_project(Project *p) {
 	if(!p) return false;
@@ -45,14 +43,4 @@ bool delete_project_from_storage(char* name) {
 	save_storage_to_file();
 
 	return true;
-}
-
-Command parse_command(const char *arg) {
-	if(arg == NULL) return CMD_UNKNOWN;
-	if(strcmp(arg, "add") == 0) return CMD_ADD;
-	if(strcmp(arg, "delete") == 0) return CMD_DELETE;
-	if(strcmp(arg, "ls") == 0) return CMD_LS;
-
-
-	return CMD_UNKNOWN;
 }

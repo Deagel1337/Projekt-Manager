@@ -1,8 +1,8 @@
-#include "../include/project_manager.h"
 #include <stdbool.h>
 #include <string.h>
 #include <stdio.h>
-
+#include "../include/project_manager.h"
+#include "../include/command.h"
 Project projects[MAX_PROJECTS];
 int project_count = 0;
 

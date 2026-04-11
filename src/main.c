@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #include <string.h>
 #include "../include/project_manager.h"
+#include"../include/command.h"
 #include "../include/print.h"
 
 // Das Programm soll die folgenden Ziele erreichen:

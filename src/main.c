@@ -4,6 +4,7 @@
 #include "../include/project_manager.h"
 #include"../include/command.h"
 #include "../include/print.h"
+#include "../include/storage.h"
 
 // Das Programm soll die folgenden Ziele erreichen:
 // 1. [x] Es soll den Projektnamen und den Pfad zum Projekt, sowie eine Notiz speichern können
@@ -35,6 +36,11 @@ int main(int argc, char **argv) {
 		return 1;
 	}
 
+	if(cmd == CMD_EDIT && argc > 4) {
+		print_edit_help();
+		return 1;
+	}
+
 	if(!load_storage_from_file()) {
 		printf("Beim Laden der Datei ist ein Fehler aufgetreten!\n");
 		return 1;
@@ -58,6 +64,7 @@ int main(int argc, char **argv) {
 		}
 		case CMD_DELETE: {
 				char *name = argv[2];
+
 				if(name == NULL) {
 					printf("Bitte den Namen des Projekts mitgeben\n");
 					return -1;
@@ -74,10 +81,35 @@ int main(int argc, char **argv) {
 			print_projects(projects, project_count);
 			break;
 		}
+		case CMD_EDIT: {
+			char *name = argv[2];
+			char *new_path = argv[3];
+
+			if(!name || !new_path) {
+				print_edit_help();
+				return 1;
+			}
+
+			Project *project_to_edit = get_project(name);
+			
+			if(!project_to_edit) {
+				printf("Das Projekt wurde nicht gefunden!\n");
+				return 0; 
+			}
+
+			if(!edit_project_path_entry(project_to_edit, new_path)) {
+				printf("Das Bearbeiten des Projekt-Pfads ist fehlgeschlagen!\n");
+				return 1;
+			} else {
+				save_storage_to_file();
+				printf("Die Bearbeitung ist erfolgreich!\n");
+				return 0;
+			}
+			break;
+		}
 		case CMD_UNKNOWN:
 			return 1;
 	}
 
 	return 0;
 }
-

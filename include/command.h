@@ -5,6 +5,7 @@ typedef enum Command {
 	CMD_ADD,
 	CMD_DELETE,
 	CMD_LS,
+    CMD_EDIT,
 	CMD_UNKNOWN
 } Command;
 

@@ -49,3 +49,7 @@ void print_projects(Project *projects, int count) {
 			);
 	}
 }
+
+void print_edit_help() {
+	printf("Benutzung: delete <project_name> <new_path>");
+}

@@ -5,5 +5,6 @@
 
 bool load_storage_from_file(void);
 bool save_storage_to_file(void);
+bool delete_project_from_storage(char* name);
 
 #endif

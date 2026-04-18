@@ -74,3 +74,25 @@ bool save_storage_to_file(void) {
 	fclose(fptr);
 	return true;
 }
+
+bool delete_project_from_storage(char* name) {
+	// Index finden
+	int i = 0;
+	while(i < project_count && strcmp(projects[i].name,name)) {
+		i++;
+	}
+
+	if(i == project_count) {
+		return false;
+	}
+
+	for(int j = i; j < project_count - 1; j++) {
+		projects[j] = projects[j + 1];
+	}
+
+	project_count--;
+
+	save_storage_to_file();
+
+	return true;
+}

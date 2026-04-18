@@ -15,7 +15,6 @@ extern int project_count;
 
 bool add_project(Project *p);
 void get_project_input(Project *p);
-bool delete_project_from_storage(char* name);
 bool edit_project_path_entry(Project *p, const char* new_path);
 Project *get_project(const char *name);
 

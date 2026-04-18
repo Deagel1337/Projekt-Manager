@@ -4,6 +4,7 @@ project(ProjektManager C)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED True)
+set(CMAKE_C_FLAGS_DEBUG "-g -O0")
 
 include_directories(include)
 

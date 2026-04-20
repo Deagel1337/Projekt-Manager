@@ -35,7 +35,7 @@ bool edit_project_path_entry(Project *p, const char *new_path) {
 }
 
 
-Project* get_project(const char *name) {
+Project *get_project(const char *name) {
     if (!name || project_count <= 0) return NULL;
 
     for (int i = 0; i < project_count; i++) {
@@ -45,4 +45,10 @@ Project* get_project(const char *name) {
     }
 
     return NULL;
+}
+
+Project *get_porect_index(const int index) {
+	if (index <= 0 || index > project_count) return NULL;
+
+	return &projects[index];
 }

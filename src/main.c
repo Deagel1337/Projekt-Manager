@@ -16,10 +16,10 @@
 // 4. [x] Die | Pipe ist das Trennzeichen
 // 5. [x] Es soll Projekte aus der Liste entnehmen können
 // 6. [ ] Eine Path-Validierung einbauen
-// 7. [ ] Eintrag bearbeiten
+// 7. [x] Eintrag bearbeiten
 // 8. [ ] Bei add kann man noch --name und --path hinzufügen, damit können Skripte von außen auf die Funktion zugreifen
 // 9. [ ] Projekte sollte man auch über die ID löschen
-// 10. [ ] Eine Hilfefunktion für jede cmd implementieren
+// 10. [x] Eine Hilfefunktion für jede cmd implementieren
 
 
 
@@ -63,17 +63,17 @@ int main(int argc, char **argv) {
 				break;
 		}
 		case CMD_DELETE: {
-				char *name = argv[2];
+				char *index = argv[2];
 
-				if(name == NULL) {
-					printf("Bitte den Namen des Projekts mitgeben\n");
+				if(index == NULL) {
+					printf("Bitte den Index des Projekts angeben\n");
 					return -1;
 				}
 				
-				if(delete_project_from_storage(name)) {
-					printf("Das Projekt %s wurde vom Storage entfernt\n", name);
+				if(delete_project_from_storage(index)) {
+					printf("Das Projekt %s wurde vom Storage entfernt\n", index);
 				} else {
-					printf("Das Projekt %s wurde im Storage nicht gefunden\n", name);
+					printf("Das Projekt %s wurde im Storage nicht gefunden\n", index);
 				}
 				break;
 		}

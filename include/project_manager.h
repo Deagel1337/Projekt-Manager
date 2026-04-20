@@ -17,5 +17,6 @@ bool add_project(Project *p);
 void get_project_input(Project *p);
 bool edit_project_path_entry(Project *p, const char* new_path);
 Project *get_project(const char *name);
+Project *get_project_index(const int index);
 
 #endif

@@ -31,10 +31,20 @@ int main(int argc, char **argv) {
 
 	Command cmd = parse_command(argv[1]);
 	bool name_tag_flag = false;
+	bool path_tag_flag = false;
+
+	if(cmd == CMD_ADD && argc > 3) {
+		if(!(strcmp(argv[2], "--name") == 0 && strcmp(argv[4], "--path") == 0)) {
+			print_add_help();
+		}
+
+		name_tag_flag = true;
+		path_tag_flag = true;
+	}
 
 	if(cmd == CMD_DELETE && argc > 3) {
 		int is_input_equal = strcmp(argv[2],"--name"); 
-		if(is_input_equal > 0 || is_input_equal < 0) {
+		if(is_input_equal == 0) {
 			print_delete_help();
 			return 1;
 		}
@@ -54,19 +64,25 @@ int main(int argc, char **argv) {
 
 	switch(cmd) {
 		case CMD_ADD: {
-				Project p;
-				
-				// Setzt die Felder des Projekts mit Benutzereingaben
-				get_project_input(&p);
+			Project p;
 
-				if(add_project(&p)) {
-						if (save_storage_to_file()) {
-							printf("Der Projekteintrag wurde erfolgreich hinzugefügt\n");
-						} else {
-							printf("Speichern fehlgeschlagen\n");
-						}
-				}
-				break;
+			if(name_tag_flag && path_tag_flag) {
+				strncpy(p.name, argv[3], sizeof(p.name) - 1);
+				p.name[sizeof(p.name) - 1] = '\0';
+				strncpy(p.path, argv[5], sizeof(p.path) - 1);
+				p.path[sizeof(p.path) - 1] = '\0';
+			} else {
+				get_project_input(&p);
+			}
+
+			if(!add_project(&p)) {
+				printf("Projekt konnte nicht hinzugefügt werden\n");
+				return 1;
+			} else {
+				printf("Das Projekt %s konnte hinzugefügt werden!", p.name);
+			}
+
+			break;
 		}
 		case CMD_DELETE: {
 				if(project_count <= 0) {

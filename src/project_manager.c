@@ -15,7 +15,7 @@ bool add_project(Project *p) {
 		return false;
 	}
 	projects[project_count++] = *p;		
-	return true;
+	return save_storage_to_file();
 } 
 
 void get_project_input(Project *p) {

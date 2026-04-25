@@ -6,23 +6,6 @@
 #include "../include/print.h"
 #include "../include/storage.h"
 
-// Das Programm soll die folgenden Ziele erreichen:
-// 1. [x] Es soll den Projektnamen und den Pfad zum Projekt, sowie eine Notiz speichern können
-// 2. [x] Es muss Persistent sein, also Die Daten in einem eigenen Format spichern
-// 2.1 [x] Dafür sollen die folgenden Funktionen implementiert werden:
-// 2.1.1 [x] load_storage_from_file 
-// 2.1.2 [x] save_storage_to_file
-// 3. [x] Das Format für die Speicherung sieht wie gefolgt aus: <name>|<pfad> z. B. ebs-master|/home/user/<user>/ebs
-// 4. [x] Die | Pipe ist das Trennzeichen
-// 5. [x] Es soll Projekte aus der Liste entnehmen können
-// 6. [ ] Eine Path-Validierung einbauen
-// 7. [x] Eintrag bearbeiten
-// 8. [ ] Bei add kann man noch --name und --path hinzufügen, damit können Skripte von außen auf die Funktion zugreifen
-// 9. [ ] Projekte sollte man auch über die ID löschen
-// 10. [x] Eine Hilfefunktion für jede cmd implementieren
-
-
-
 int main(int argc, char **argv) {
 	if(argc == 1) {
 		print_help();
@@ -43,8 +26,7 @@ int main(int argc, char **argv) {
 	}
 
 	if(cmd == CMD_DELETE && argc > 3) {
-		int is_input_equal = strcmp(argv[2],"--name"); 
-		if(is_input_equal == 0) {
+		if(strcmp(argv[2],"--name") == 0) {
 			print_delete_help();
 			return 1;
 		}

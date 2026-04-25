@@ -96,3 +96,19 @@ bool delete_project_from_storage(char* name) {
 
 	return true;
 }
+
+bool delete_project_from_storage_index(int index) {
+	if(index >= project_count) {
+		return false;
+	}
+
+	for(int i = index; i < project_count; i++) {
+		projects[index] = projects[index + 1];
+	}
+
+	project_count--;
+
+	save_storage_to_file();
+
+	return true;
+}

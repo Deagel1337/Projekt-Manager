@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdbool.h>
-#include <string.h>
 #include "../include/project_manager.h"
 #include"../include/command.h"
 #include "../include/print.h"
@@ -63,17 +62,23 @@ int main(int argc, char **argv) {
 				break;
 		}
 		case CMD_DELETE: {
-				char *index = argv[2];
+				if(project_count <= 0) {
+					printf("Keine Projekte eingetragen");
+					return 1;
+				}
 
-				if(index == NULL) {
+				int index = *argv[2] - '0';
+
+				if(index >= project_count) {
 					printf("Bitte den Index des Projekts angeben\n");
 					return -1;
 				}
-				
-				if(delete_project_from_storage(index)) {
-					printf("Das Projekt %s wurde vom Storage entfernt\n", index);
+
+				char *project_name = projects[index].name;
+				if(delete_project_from_storage_index(index)) {	
+					printf("Das Projekt %s wurde vom Storage entfernt\n", project_name);
 				} else {
-					printf("Das Projekt %s wurde im Storage nicht gefunden\n", index);
+					printf("Das Projekt %s wurde im Storage nicht gefunden\n", project_name);
 				}
 				break;
 		}
@@ -82,6 +87,11 @@ int main(int argc, char **argv) {
 			break;
 		}
 		case CMD_EDIT: {
+			if(project_count <= 0) {
+				printf("Keine Projekte eingetragen");
+				return 1;
+			}
+
 			char *name = argv[2];
 			char *new_path = argv[3];
 

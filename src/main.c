@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdbool.h>
+#include <string.h>
 #include "../include/project_manager.h"
 #include"../include/command.h"
 #include "../include/print.h"
@@ -29,10 +30,16 @@ int main(int argc, char **argv) {
 	}
 
 	Command cmd = parse_command(argv[1]);
+	bool name_tag_flag = false;
 
 	if(cmd == CMD_DELETE && argc > 3) {
-		print_delete_help();
-		return 1;
+		int is_input_equal = strcmp(argv[2],"--name"); 
+		if(is_input_equal > 0 || is_input_equal < 0) {
+			print_delete_help();
+			return 1;
+		}
+
+		name_tag_flag = true;
 	}
 
 	if(cmd == CMD_EDIT && argc > 4) {
@@ -67,19 +74,34 @@ int main(int argc, char **argv) {
 					return 1;
 				}
 
-				int index = *argv[2] - '0';
+				if(!name_tag_flag) {
+					int index = *argv[2] - '0';
+	
+					if(index >= project_count) {
+						printf("Bitte den Index des Projekts angeben\n");
+						return 1;
+					}
+	
+					char project_name[100];
+					strcpy(project_name, projects[index].name);
 
-				if(index >= project_count) {
-					printf("Bitte den Index des Projekts angeben\n");
-					return -1;
-				}
-
-				char *project_name = projects[index].name;
-				if(delete_project_from_storage_index(index)) {	
-					printf("Das Projekt %s wurde vom Storage entfernt\n", project_name);
+					if(delete_project_from_storage_index(index)) {	
+						printf("Das Projekt %s wurde vom Storage entfernt\n", project_name);
+					} else {
+						printf("Das Projekt %s wurde im Storage nicht gefunden\n", project_name);
+					}
 				} else {
-					printf("Das Projekt %s wurde im Storage nicht gefunden\n", project_name);
+					char *name = argv[3];
+
+					if(!delete_project_from_storage(name)) {
+						printf("Das Projekt %s konnte nicht gefunden werden", name);
+						return 1;
+					}
+
+					printf("Das Projekt %s wurde entfernt", name);
+					return 0;
 				}
+
 				break;
 		}
 		case CMD_LS: {

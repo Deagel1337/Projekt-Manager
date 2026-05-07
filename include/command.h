@@ -32,7 +32,7 @@ typedef struct {
 } Command;
 
 int register_command(char *name, char *short_help, char *long_help, CommandHandler handler);
-int clean_command();
+int free_commands();
 int cmd_add(int argc, char **argv);
 int cmd_ls(int argc, char **argv);
 int cmd_delete(int argc, char **argv);

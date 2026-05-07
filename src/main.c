@@ -149,9 +149,10 @@ int main(int argc, char **argv) {
 		printf("Beim Laden der Datei ist ein Fehler aufgetreten!\n");
 		return 1;
 	}
-	
+
 	register_command("add", "Add a new project", "Add a new project with specified parameters", cmd_add);
+	register_command("ls", "Lists all projects", "Lists all projects saved in the custom file", cmd_ls);
 	int ret = command_main(argc, argv);
-	clean_command();
+	free_commands();
 	return 0;
 }

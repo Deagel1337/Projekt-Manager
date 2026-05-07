@@ -20,6 +20,11 @@ GlobalFlags gflags;
 static int commands_count = 0;
 
 static Command *commands[] = {
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
 	NULL
 };
 
@@ -55,7 +60,7 @@ int register_command(char *name, char *short_help, char *long_help, CommandHandl
 	return 0;
 }
 
-int clean_command() {
+int free_commands() {
 	if(commands_count <= 0) return 0;
 
 	for(int i = 0; i < commands_count; i++) {
@@ -118,7 +123,8 @@ int cmd_add(int argc, char **argv) {
 }
 
 int cmd_ls(int argc, char **argv) {
-
+	print_projects(projects, project_count);
+	return 0;
 }
 
 int cmd_delete(int argc, char **argv) {
@@ -126,8 +132,6 @@ int cmd_delete(int argc, char **argv) {
 		printf("Keine Projekte eingetragen");
 		return 1;
 	}
-
-
 }
 
 int cmd_edit(int argc, char **argv) {

@@ -1,9 +1,6 @@
 #include <stdio.h>
 #include <stdbool.h>
-#include <string.h>
-#include "../include/project_manager.h"
 #include"../include/command.h"
-#include "../include/print.h"
 #include "../include/storage.h"
 
 // int main(int argc, char **argv) {

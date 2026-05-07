@@ -22,17 +22,19 @@ static int commands_count = 0;
 static Command *commands[10] = { NULL };
 
 static int parse_global_flags(int argc, char **argv, GlobalFlags *flags) {
-	int opt;
-	while((opt=getopt(argc, argv, "hv")) != -1) {
-		switch(opt) {
-			case 'h':
-				print_help();
-				return 1;
-			case 'v':
-				flags->verbose = 1;
-				break;
-			default:
-				return 0;
+	for(int i = 0; i < argc; i++) {
+		if(strcmp(argv[i], "--") == 0) {
+			int opt = *argv[++i];
+			switch(opt) {
+				case 'h':
+					print_help();
+					break;
+				case 'v':
+					gflags.verbose = 1;
+					break;
+				default:
+					break;
+			}
 		}
 	}
 	return 0;
@@ -136,9 +138,9 @@ int command_main(int argc, char **argv) {
 	int cmd_index = -1;
 
 	// Global Flags
-	// if((ret = parse_global_flags(argc, argv, &gflags)) != 0) {
-	// 	return ret;
-	// }
+	if((ret = parse_global_flags(argc, argv, &gflags)) != 0) {
+		return ret;
+	}
 
 	if(argc <= 1) {
 		print_help();

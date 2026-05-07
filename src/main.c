@@ -152,7 +152,9 @@ int main(int argc, char **argv) {
 
 	register_command("add", "Add a new project", "Add a new project with specified parameters", cmd_add);
 	register_command("ls", "Lists all projects", "Lists all projects saved in the custom file", cmd_ls);
+	register_command("delete", "Deletes a project", "Deletes a project with either an index or the project name", cmd_delete);
+	register_command("edit", "Edits an entry", "Edit and saves an entry with new content", cmd_edit);
 	int ret = command_main(argc, argv);
 	free_commands();
-	return 0;
+	return ret;
 }

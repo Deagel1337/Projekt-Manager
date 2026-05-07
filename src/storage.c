@@ -68,7 +68,8 @@ bool save_storage_to_file(void) {
 	for(int i = 0; i < project_count; i++) {
 		char* name = projects[i].name;
 		char* path = projects[i].path;
-		fprintf(fptr, "%s|%s\n", name, path);
+		char* hook_dir = projects[i].hook_dir;
+		fprintf(fptr, "%s|%s|%s\n", name, path, hook_dir);
 	}
 
 	fclose(fptr);

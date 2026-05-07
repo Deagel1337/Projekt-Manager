@@ -9,6 +9,7 @@ void print_help() {
     printf("  add      Speichert den Projektnamen und den Pfad\n");
     printf("  delete   Löscht den Projekteintrag\n");
     printf("  ls       Zeigt alle Einträge\n");
+	printf("  edit     Bearbeitet einen Eintrag\n");
 }
 
 void print_delete_help() {

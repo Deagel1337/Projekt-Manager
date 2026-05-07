@@ -8,6 +8,7 @@
 typedef struct Project {
 	char name[100];
 	char path[100];
+	char hook_dir[100];
 } Project;
 
 extern Project projects[MAX_PROJECTS];

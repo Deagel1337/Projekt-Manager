@@ -19,14 +19,7 @@ GlobalFlags gflags;
 
 static int commands_count = 0;
 
-static Command *commands[] = {
-	NULL,
-	NULL,
-	NULL,
-	NULL,
-	NULL,
-	NULL
-};
+static Command *commands[10] = { NULL };
 
 static int parse_global_flags(int argc, char **argv, GlobalFlags *flags) {
 	int opt;

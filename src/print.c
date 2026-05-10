@@ -13,8 +13,8 @@ void print_help() {
 }
 
 void print_delete_help() {
-	printf("Benutzung: delete <index>\n\n");
-	printf("Oder: delete --name <project_name>\n");
+	printf("Benutzung: delete -i <index>\n\n");
+	printf("Oder: delete -n <project_name>\n");
 }
 
 void set_dynamic_table_width(Project *projects, int count, int *max_name, int *max_path) {
@@ -53,10 +53,10 @@ void print_projects(Project *projects, int count) {
 }
 
 void print_edit_help() {
-	printf("Benutzung: delete <project_name> <new_path>\n\n");
+	printf("Benutzung: edit <project_name> <new_path>\n\n");
 }
 
 void print_add_help() {
 	printf("Benutzung: add\n\n");
-	printf("Oder: \n --name <project_name> --path <project_path>\n");
+	printf("Oder: \n -n <project_name> --p <project_path> -h <hook_dir>\n");
 }

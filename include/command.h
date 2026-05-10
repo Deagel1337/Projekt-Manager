@@ -6,18 +6,6 @@
 #include <string.h>
 #include <getopt.h>
 
-
-// Alte Command Struktur
-typedef enum Command_alt {
-	CMD_ADD,
-	CMD_DELETE,
-	CMD_LS,
-    CMD_EDIT,
-	CMD_UNKNOWN
-} Command_alt;
-
-Command_alt parse_command(const char *arg);
-
 typedef struct {
 	int verbose;
 } GlobalFlags;

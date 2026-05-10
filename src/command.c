@@ -1,19 +1,10 @@
 #include "../include/command.h"
 #include "../include/print.h"
+#include "../include/storage.h"
 #include <bits/getopt_core.h>
+#include <linux/limits.h>
 #include <stdio.h>
 #include <string.h>
-
-Command_alt parse_command(const char *arg) {
-	if(arg == NULL) return CMD_UNKNOWN;
-	if(strcmp(arg, "add") == 0) return CMD_ADD;
-	if(strcmp(arg, "delete") == 0) return CMD_DELETE;
-    if(strcmp(arg, "edit") == 0) return CMD_EDIT;
-	if(strcmp(arg, "ls") == 0) return CMD_LS;
-
-
-	return CMD_UNKNOWN;
-}
 
 GlobalFlags gflags;
 
@@ -122,13 +113,71 @@ int cmd_ls(int argc, char **argv) {
 	return 0;
 }
 
+// Mit name ist hier der Projektname gemeint
 int cmd_delete(int argc, char **argv) {
-	if(project_count <= 0) {
-		printf("Keine Projekte eingetragen");
+	if(argc > 3) {
+		printf("Bitte zwischen den Namen und dem Index entscheiden!");
+		print_delete_help();
 		return 1;
 	}
+
+	if(project_count <= 0) {
+		printf("Keine Projekte eingetragen\n");
+		return 1;
+	}
+
+	int opt;
+	int index;
+	char *name;
+	bool is_index;
+
+	while((opt= getopt(argc, argv, "i:n:")) != -1) {
+		switch(opt) {
+			case 'i':
+				is_index = true;
+				index = atoi(optarg);
+				
+				if(index >= project_count) {
+					printf("An diesem Index gibt es kein Projekt!\n");
+					return 1;
+				}
+				break;
+			case 'n':
+				is_index = false;
+				name = optarg;
+				break;
+			default:
+				print_delete_help();
+				break;
+		}
+	}
+	
+	if(is_index) {
+		char project_name[NAME_LENGTH];
+		strcpy(project_name, get_project_name(&index));
+		
+		if(delete_project_from_storage_index(index)) {
+			printf("Das Projekt %s wurde vom Storage entfernt\n", project_name);
+			return 0;
+		}
+
+		printf("Das Projekt %s konnte nicht vom Storage entfernt werden\n", name);
+		return 1;
+	} else {
+		if(delete_project_from_storage(name)) {
+			printf("Das Projekt %s wurde vom Storage entfernt\n", name);
+			return 0;
+		}
+
+		printf("Das Projekt %s konnte nicht vom Storage entfernt werden\n", name);
+		return 1;
+	}
+
+	printf("Etwas ist beim Löschen schiefgegangen!");
+	return 1;
 }
 
+// TODO
 int cmd_edit(int argc, char **argv) {
 
 }

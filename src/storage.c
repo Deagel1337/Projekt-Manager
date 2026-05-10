@@ -99,12 +99,12 @@ bool delete_project_from_storage(char* name) {
 }
 
 bool delete_project_from_storage_index(int index) {
-	if(index >= project_count) {
+	if(index >= project_count || strcmp(projects[index].name,"") == 0) {
 		return false;
 	}
 
 	for(int i = index; i < project_count; i++) {
-		projects[index] = projects[index + 1];
+		projects[i] = projects[i + 1];
 	}
 
 	project_count--;

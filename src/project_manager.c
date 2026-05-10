@@ -5,7 +5,7 @@
 #include "../include/storage.h"
 #include "../include/project_manager.h"
 
-Project projects[MAX_PROJECTS];
+Project projects[MAX_PROJECTS] = {0};
 int project_count = 0;
 
 bool add_project(Project *p) {
@@ -34,7 +34,7 @@ bool edit_project_path_entry(Project *p, const char *new_path) {
     return true;
 }
 
-
+// Holt das erste Projekt mit diesem Namen
 Project *get_project(const char *name) {
     if (!name || project_count <= 0) return NULL;
 
@@ -45,6 +45,14 @@ Project *get_project(const char *name) {
     }
 
     return NULL;
+}
+
+char* get_project_name(const int *index) {
+	if(*index < 0 || *index >= project_count) {
+		return "";
+	}
+
+	return projects[*index].name;
 }
 
 Project *get_porect_index(const int index) {

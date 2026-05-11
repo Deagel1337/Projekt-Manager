@@ -53,7 +53,8 @@ void print_projects(Project *projects, int count) {
 }
 
 void print_edit_help() {
-	printf("Benutzung: edit <project_name> <new_path>\n\n");
+	printf("Benutzung: edit -n <project_name> -p <new_project_path> -h <new_hook_dir>\n");
+	printf("Oder     : edit -i <project_index> -p <new_project_path> -h <new_hook_dir>\n");
 }
 
 void print_add_help() {

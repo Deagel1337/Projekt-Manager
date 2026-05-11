@@ -10,7 +10,7 @@ GlobalFlags gflags;
 
 static int commands_count = 0;
 
-static Command *commands[10] = { NULL };
+static Command *commands[MAX_COMMANDS] = { NULL };
 
 static int parse_global_flags(int argc, char **argv, GlobalFlags *flags) {
 	for(int i = 0; i < argc; i++) {
@@ -61,6 +61,8 @@ static bool edit_project_hook_dir(Project *p, char* new_hook_dir) {
 }
 
 int register_command(char *name, char *short_help, char *long_help, CommandHandler handler) {
+	if(commands_count >= MAX_COMMANDS) return 1;
+	
 	Command *cmd = malloc(sizeof(Command));
 	cmd->name = strdup(name);
 	cmd->short_help = strdup(short_help);
@@ -80,10 +82,10 @@ int free_commands() {
 
 	for(int i = 0; i < commands_count; i++) {
 		Command *current_command = commands[i];
-		free(current_command->name);
-		free(current_command->short_help);
-		free(current_command->long_help);
 		free(current_command);
+		// free(current_command->name);
+		// free(current_command->short_help);
+		// free(current_command->long_help);
 	}
 
 	return 0;
@@ -207,13 +209,13 @@ int cmd_delete(int argc, char **argv) {
 }
 
 int cmd_edit(int argc, char **argv) {
-	if(argc <= 5 && argc >= 1) {
+	if(argc <= 1 && argc >= 7) {
 		print_edit_help();
 		return 1;
 	}
 
 	int opt, index;
-	char *name, *path, *hook_dir;
+	char *name, *path = "", *hook_dir = "";
 
 	while((opt= getopt(argc, argv, "n:p:h:i:")) != -1) {
 		switch(opt) {
@@ -241,11 +243,11 @@ int cmd_edit(int argc, char **argv) {
 		project_to_edit = get_project(name);
 		if(!project_to_edit) return 1;
 		
-		if(!edit_project_path(project_to_edit, path)) {
+		if(!(strcmp(path, "") == 0) && !edit_project_path(project_to_edit, path)) {
 			printf("Etwas ist schiefgelaufen!\n");
 		}
 
-		if(!edit_project_hook_dir(project_to_edit, hook_dir)) {
+		if(!(strcmp(hook_dir, "") == 0) && !edit_project_hook_dir(project_to_edit, hook_dir)) {
 			printf("Etwas ist schiefgelaufen!\n");
 		}
 	}
@@ -254,12 +256,12 @@ int cmd_edit(int argc, char **argv) {
 		project_to_edit = get_project_index(index);
 		if(!project_to_edit) return 1;
 
-		if(!edit_project_path(project_to_edit, path)) {
-			printf("Etwas ist schiefgelaufen!\n");
+		if(!(strcmp(path, "") == 0) && !edit_project_path(project_to_edit, path)) {
+			printf("Path wurde nicht geändert");
 		}
 
-		if(!edit_project_hook_dir(project_to_edit, hook_dir)) {
-			printf("Etwas ist schiefgelaufen!\n");
+		if(!(strcmp(hook_dir, "") == 0) && !edit_project_hook_dir(project_to_edit, hook_dir)) {
+			printf("Hook_dir wurde nicht geändert");
 		}
 	}
 

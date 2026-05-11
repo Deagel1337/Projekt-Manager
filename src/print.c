@@ -17,37 +17,41 @@ void print_delete_help() {
 	printf("Oder: delete -n <project_name>\n");
 }
 
-void set_dynamic_table_width(Project *projects, int count, int *max_name, int *max_path) {
+void set_dynamic_table_width(Project *projects, int count, int *max_name, int *max_path, int *max_hook_dir) {
 	*max_name = 4;
 	*max_path = 4;
+	*max_hook_dir = 4;
 
 	for(int i = 0; i < count; i++) {
 		int name_len = strlen(projects[i].name);
 		int path_len = strlen(projects[i].path);
-
+		int hook_dir_len = strlen(projects[i].hook_dir);
 		if(name_len > *max_name) *max_name = name_len;
 		if(path_len > *max_path ) *max_path = path_len;
+		if(hook_dir_len > *max_hook_dir) *max_hook_dir = hook_dir_len;
 	}
 }
 
 void print_projects(Project *projects, int count) {
-    int max_name, max_path;
+    int max_name, max_path, max_hook_dir;
 	
-	set_dynamic_table_width(projects, count, &max_name, &max_path);
+	set_dynamic_table_width(projects, count, &max_name, &max_path, &max_hook_dir);
 	
 	if(max_name == 0 && max_path == 0) {
 		printf("Beim setzen der dynamischen Breite der Tabelle ist ein Fehler aufgetreten");
 	} 
 	
-	printf("%-5s %-*s %-*s\n", "ID", max_name, "NAME", max_path, "PATH");
+	printf("%-5s %-*s %-*s %-*s\n", "ID", max_name, "NAME", max_path, "PATH", max_hook_dir, "HOOK_DIR");
 
 	for (int i = 0; i < count; i++) {
-    		printf("%-5d %-*s %-*s\n",
+    		printf("%-5d %-*s %-*s %-*s\n",
            		i,
            		max_name, 
 			projects[i].name,
         	   	max_path, 
-			projects[i].path
+			projects[i].path,
+				max_hook_dir,
+			projects[i].hook_dir
 			);
 	}
 }

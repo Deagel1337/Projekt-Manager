@@ -6,6 +6,8 @@
 #include <string.h>
 #include <getopt.h>
 
+#define MAX_COMMANDS 10
+
 typedef struct {
 	int verbose;
 } GlobalFlags;

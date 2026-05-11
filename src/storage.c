@@ -37,10 +37,24 @@ bool load_storage_from_file(void) {
 		
 		char *name = strtok(line, "|");
 		char *path = strtok(NULL, "|");
+		char *hook_dir = strtok(NULL, "|");
+
+		if(hook_dir == NULL)  {
+			hook_dir = "";
+		}
+
+		if(name == NULL) {
+			name = "0";
+		}
+
+		if(path == NULL) {
+			path = "";
+		}
 		
 		if(name && path) {
 			strcpy(projects[project_count].name, name);
-			strcpy(projects[project_count].path, path);		
+			strcpy(projects[project_count].path, path);
+			strcpy(projects[project_count].hook_dir, hook_dir);
 			project_count++;
 		}
 	}

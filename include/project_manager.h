@@ -17,6 +17,7 @@ extern int project_count;
 bool add_project(Project *p);
 void get_project_input(Project *p);
 bool edit_project_path_entry(Project *p, const char* new_path);
+bool edit_project_hook_dir_entry(Project *p, const char* new_hook_dir_path);
 char* get_project_name(const int *index);
 Project *get_project(const char *name);
 Project *get_project_index(const int index);

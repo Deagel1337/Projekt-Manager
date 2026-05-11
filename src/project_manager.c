@@ -34,6 +34,16 @@ bool edit_project_path_entry(Project *p, const char *new_path) {
     return true;
 }
 
+bool edit_project_hook_dir_entry(Project *p, const char* new_hook_dir_path) {
+	if(!p || !new_hook_dir_path) return false;
+	
+	strncpy(p->hook_dir, new_hook_dir_path, sizeof(p->hook_dir) - 1);
+	p->hook_dir[sizeof(p->hook_dir) -1] = '\0';
+
+	return true;
+}
+
+
 // Holt das erste Projekt mit diesem Namen
 Project *get_project(const char *name) {
     if (!name || project_count <= 0) return NULL;
@@ -55,8 +65,8 @@ char* get_project_name(const int *index) {
 	return projects[*index].name;
 }
 
-Project *get_porect_index(const int index) {
-	if (index <= 0 || index > project_count) return NULL;
+Project *get_project_index(const int index) {
+	if (index < 0 || index > project_count) return NULL;
 
 	return &projects[index];
 }

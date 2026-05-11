@@ -31,6 +31,35 @@ static int parse_global_flags(int argc, char **argv, GlobalFlags *flags) {
 	return 0;
 }
 
+static bool edit_project_path(Project *p, char* new_path) {
+	if(strcmp(new_path, "") != 0) {
+		bool has_success = edit_project_path_entry(p, new_path);
+		if(has_success) {
+			save_storage_to_file();
+			printf("Der Pfad zum Projekt wurde angepasst\n");
+			return true;
+		}
+	}
+
+	printf("Der Pfad konnte nicht ausgebessert werden!\n");
+	return false;
+}
+
+static bool edit_project_hook_dir(Project *p, char* new_hook_dir) {
+	if(strcmp(new_hook_dir, "") != 0) {
+		bool has_success = edit_project_hook_dir_entry(p, new_hook_dir);
+		if(has_success) {
+			save_storage_to_file();
+			printf("Der Hook-Ordners des Projekts wurde angepasst\n");
+			return true;
+		}
+
+	}
+
+	printf("Der Pfad für den Hook-Ordners wurde nicht angepasst\n");
+	return false;
+}
+
 int register_command(char *name, char *short_help, char *long_help, CommandHandler handler) {
 	Command *cmd = malloc(sizeof(Command));
 	cmd->name = strdup(name);
@@ -177,9 +206,64 @@ int cmd_delete(int argc, char **argv) {
 	return 1;
 }
 
-// TODO
 int cmd_edit(int argc, char **argv) {
+	if(argc <= 5 && argc >= 1) {
+		print_edit_help();
+		return 1;
+	}
 
+	int opt, index;
+	char *name, *path, *hook_dir;
+
+	while((opt= getopt(argc, argv, "n:p:h:i:")) != -1) {
+		switch(opt) {
+			case 'n':
+				name = optarg;
+				break;
+			case 'p':
+				path = optarg;
+				break;
+			case 'h':
+				hook_dir = optarg;
+				break;
+			case 'i':
+				index = atoi(optarg);
+				break;
+			default:
+				return 1;
+		}
+	}
+
+	Project *project_to_edit;
+	bool is_name_set = name != NULL && strcmp(name,"") == 0; 
+
+	if(is_name_set) {
+		project_to_edit = get_project(name);
+		if(!project_to_edit) return 1;
+		
+		if(!edit_project_path(project_to_edit, path)) {
+			printf("Etwas ist schiefgelaufen!\n");
+		}
+
+		if(!edit_project_hook_dir(project_to_edit, hook_dir)) {
+			printf("Etwas ist schiefgelaufen!\n");
+		}
+	}
+
+	if(!is_name_set && index < project_count && index >= 0) {
+		project_to_edit = get_project_index(index);
+		if(!project_to_edit) return 1;
+
+		if(!edit_project_path(project_to_edit, path)) {
+			printf("Etwas ist schiefgelaufen!\n");
+		}
+
+		if(!edit_project_hook_dir(project_to_edit, hook_dir)) {
+			printf("Etwas ist schiefgelaufen!\n");
+		}
+	}
+
+	return 0;
 }
 
 int command_main(int argc, char **argv) {

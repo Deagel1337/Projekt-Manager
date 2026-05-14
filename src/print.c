@@ -10,6 +10,7 @@ void print_help() {
     printf("  delete   Löscht den Projekteintrag\n");
     printf("  ls       Zeigt alle Einträge\n");
 	printf("  edit     Bearbeitet einen Eintrag\n");
+	printf("  switch   Wechsel zum neuen Projekt");
 }
 
 void print_delete_help() {
@@ -64,4 +65,8 @@ void print_edit_help() {
 void print_add_help() {
 	printf("Benutzung: add\n\n");
 	printf("Oder: \n -n <project_name> --p <project_path> -h <hook_dir>\n");
+}
+
+void print_switch_help() {
+	printf("Benutzung: switch -i <project_index>\n");
 }

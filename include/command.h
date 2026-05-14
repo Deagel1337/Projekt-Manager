@@ -27,5 +27,6 @@ int cmd_add(int argc, char **argv);
 int cmd_ls(int argc, char **argv);
 int cmd_delete(int argc, char **argv);
 int cmd_edit(int argc, char **argv);
+int cmd_switch(int argc, char **argv);
 int command_main(int argc, char **argv);
 #endif

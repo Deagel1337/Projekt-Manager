@@ -1,6 +1,7 @@
 #include "../include/command.h"
 #include "../include/print.h"
 #include "../include/storage.h"
+#include "../include/utils.h"
 #include <bits/getopt_core.h>
 #include <linux/limits.h>
 #include <stdio.h>
@@ -217,7 +218,7 @@ int cmd_edit(int argc, char **argv) {
 	int opt, index;
 	char *name, *path = "", *hook_dir = "";
 
-	while((opt= getopt(argc, argv, "n:p:h:i:")) != -1) {
+	while((opt = getopt(argc, argv, "n:p:h:i:")) != -1) {
 		switch(opt) {
 			case 'n':
 				name = optarg;
@@ -265,6 +266,42 @@ int cmd_edit(int argc, char **argv) {
 		}
 	}
 
+	return 0;
+}
+
+int cmd_switch(int argc, char **argv) {
+	if(argc < 3 || argc > 5) {
+		print_switch_help();
+		return 1;
+	}
+
+	int opt, index;
+	while((opt = getopt(argc, argv, "i:")) != -1) {
+		switch(opt) {
+			case 'i':
+				index = atoi(optarg);
+				if(index >= project_count) {
+					printf("Ungültiger Index. Bitte geben Sie einen gültigen Index ein!\n");
+					return 1;
+				}
+				break;
+			default:
+				print_switch_help();
+				return 1;
+		}
+	}
+
+	Project *p = get_project_index(index);
+	char resolved_path[PATH_MAX];
+
+	if(!validate_project_path(p->hook_dir, resolved_path, sizeof(resolved_path))) {
+		printf("Ungültiger Projekt-Pfad! Bitte tragen Sie einen gültigen Pfad ein!\n");
+		return 1;
+	}
+	
+	printf("[DEBUG] Switching Projects\n");
+	printf("[DEBUG] Index %i\n",index);
+	printf("[DEBUG] Resolved Path: %s\n", resolved_path);
 	return 0;
 }
 

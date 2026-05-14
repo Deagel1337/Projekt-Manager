@@ -13,6 +13,7 @@ int main(int argc, char **argv) {
 	register_command("ls", "Lists all projects", "Lists all projects saved in the custom file", cmd_ls);
 	register_command("delete", "Deletes a project", "Deletes a project with either an index or the project name", cmd_delete);
 	register_command("edit", "Edits an entry", "Edit and saves an entry with new content", cmd_edit);
+	register_command("switch", "Switch Project and setup environment", "Pauses current project and loads new project", cmd_switch);
 	int ret = command_main(argc, argv);
 	free_commands();
 	return ret;

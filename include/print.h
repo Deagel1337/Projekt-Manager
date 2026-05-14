@@ -9,5 +9,6 @@ void set_dynamic_table_width(Project *projects, int count, int *max_name, int *m
 void print_projects(Project *projects, int count);
 void print_edit_help();
 void print_add_help();
+void print_switch_help();
 
 #endif

@@ -11,8 +11,10 @@ typedef struct {
     HookHandler handler;
 } Hook;
 
+// Den Hook Handler brauche ich nicht. Die Ausführung des Wechsels findet dann durch Scripts statt.
 int register_hook(char *name, char *path, HookHandler handler);
 int free_hooks();
 int execute_hooks();
+Hook *get_hook(int index);
 
 #endif

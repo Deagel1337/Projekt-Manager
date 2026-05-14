@@ -1,3 +1,4 @@
+#include <linux/limits.h>
 #include <string.h>
 #include <stdio.h>
 #include <stdbool.h>
@@ -8,24 +9,32 @@
 #include "../include/utils.h"
 
 bool normalize_path(const char* input, char* output, size_t size) {
-    char* resolved = realpath(input, NULL);
-
-    if(resolved == NULL) {
+    if (input == NULL || output == NULL || size < PATH_MAX) {
         return false;
     }
 
-    strncpy(output, resolved, size -1);
+    char* resolved = realpath(input, NULL);
+    if (resolved == NULL) {
+        return false; 
+    }
+
+    strncpy(output, resolved, size - 1);
     output[size - 1] = '\0';
 
     free(resolved);
-
     return true;
 }
+
 
 
 bool validate_project_path(const char* input, char *resolved, size_t size) {
     if(input == NULL || strlen(input) == 0) {
         printf("Pfad ist leer\n");
+        return false;
+    }
+
+    if(size < PATH_MAX) {
+        printf("Zielpuffer ist zu klein für sichere Pfadauflösung (mindestens %d Bytes benötigt)\n", PATH_MAX);
         return false;
     }
 

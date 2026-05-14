@@ -1,6 +1,7 @@
 #include "../include/hook_system.h"
 #include "stdlib.h"
 #include "string.h"
+#include "stdio.h"
 
 static int hook_count = 0;
 
@@ -32,6 +33,12 @@ int free_hooks() {
 }
 
 int execute_hooks() {
-    
+    if(hook_count <= 0) return 1;
+
+    // Hier das skript im Ordner ausführen
+    for(int i = 0; i < hook_count; i++) {
+        Hook *hook = get_hook(i);
+        system(hook->path);
+    }
     return 0;
 }

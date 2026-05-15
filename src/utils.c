@@ -6,6 +6,8 @@
 #include <limits.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <dirent.h>     /* for DIR, opendir, readdir, and dirent */
+#include <errno.h>      /* for errno */
 #include "../include/utils.h"
 
 bool normalize_path(const char* input, char* output, size_t size) {
@@ -62,3 +64,47 @@ bool validate_project_path(const char* input, char *resolved, size_t size) {
     return true;
 }
 
+int get_hook_dir_scripts(const char scripts_path[PATH_MAX], char *scripts_output) {
+    DIR* FD;
+    struct dirent* in_file;
+
+    FD = opendir(scripts_path);
+    if(FD == NULL) {
+        fprintf(stderr, "Error: Failed to open input directory - %s\n", strerror(errno));
+        return 0;
+    }
+
+    while((in_file = readdir(FD))) {
+
+        // "." und ".." ignorieren
+        if(strcmp(in_file->d_name, ".") == 0 ||
+           strcmp(in_file->d_name, "..") == 0) {
+            continue;
+        }
+
+        char fullpath[PATH_MAX];
+
+        snprintf(fullpath, PATH_MAX, "%s/%s",
+                 scripts_path,
+                 in_file->d_name);
+
+        struct stat buffer;
+
+        if(stat(fullpath, &buffer) == -1) {
+            fprintf(stderr, "Error: Failed to stat item - %s\n", strerror(errno));
+            continue;
+        }
+
+        if(S_ISREG(buffer.st_mode)) {
+            printf("%s is file\n", in_file->d_name);
+
+            snprintf(scripts_output,
+                     PATH_MAX,
+                     "%s",
+                     in_file->d_name);
+        }
+    }
+
+    closedir(FD);
+    return 1;
+}

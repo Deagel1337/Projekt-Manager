@@ -84,9 +84,6 @@ int free_commands() {
 	for(int i = 0; i < commands_count; i++) {
 		Command *current_command = commands[i];
 		free(current_command);
-		// free(current_command->name);
-		// free(current_command->short_help);
-		// free(current_command->long_help);
 	}
 
 	return 0;
@@ -210,7 +207,7 @@ int cmd_delete(int argc, char **argv) {
 }
 
 int cmd_edit(int argc, char **argv) {
-	if(argc <= 1 && argc >= 7) {
+	if(argc <= 1 || argc >= 7) {
 		print_edit_help();
 		return 1;
 	}
@@ -302,6 +299,15 @@ int cmd_switch(int argc, char **argv) {
 	printf("[DEBUG] Switching Projects\n");
 	printf("[DEBUG] Index %i\n",index);
 	printf("[DEBUG] Resolved Path: %s\n", resolved_path);
+	char sript_path[PATH_MAX];
+	int scripts = get_hook_dir_scripts(resolved_path,sript_path);
+	
+	if(scripts == 0) {
+		printf("Error: Keine Scripts gefunden");
+	}
+	
+	printf("[DEBUG] Script Path: %s\n", sript_path);
+
 	return 0;
 }
 

@@ -42,3 +42,11 @@ int execute_hooks() {
     }
     return 0;
 }
+
+Hook *get_hook(int index) {
+    if(index < 0 || index >= hook_count) {
+        return NULL;
+    }
+
+    return hooks[index];
+}

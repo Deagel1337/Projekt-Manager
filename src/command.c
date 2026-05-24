@@ -272,7 +272,7 @@ int cmd_switch(int argc, char **argv) {
 		return 1;
 	}
 
-	int opt, index;
+	int opt, index = -1;
 	while((opt = getopt(argc, argv, "i:")) != -1) {
 		switch(opt) {
 			case 'i':
@@ -289,6 +289,10 @@ int cmd_switch(int argc, char **argv) {
 	}
 
 	Project *p = get_project_index(index);
+	if(!p) {
+		printf("Projekt nicht gefunden!\n");
+		return 1;
+	}
 	char resolved_path[PATH_MAX];
 
 	if(!validate_project_path(p->hook_dir, resolved_path, sizeof(resolved_path))) {
@@ -296,9 +300,6 @@ int cmd_switch(int argc, char **argv) {
 		return 1;
 	}
 	
-	printf("[DEBUG] Switching Projects\n");
-	printf("[DEBUG] Index %i\n",index);
-	printf("[DEBUG] Resolved Path: %s\n", resolved_path);
 	char sript_path[PATH_MAX];
 	int scripts = get_hook_dir_scripts(resolved_path,sript_path);
 	
@@ -307,6 +308,9 @@ int cmd_switch(int argc, char **argv) {
 	}
 	
 	printf("[DEBUG] Script Path: %s\n", sript_path);
+
+
+	execute_bash_script(sript_path);
 
 	return 0;
 }

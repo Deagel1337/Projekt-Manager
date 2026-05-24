@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include <limits.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
+#include <unistd.h>
 #include <unistd.h>
 #include <dirent.h>     /* for DIR, opendir, readdir, and dirent */
 #include <errno.h>      /* for errno */
@@ -64,6 +66,7 @@ bool validate_project_path(const char* input, char *resolved, size_t size) {
     return true;
 }
 
+// TODO: Fehlernachrichten aus dieser Funktion entfernen und im User-Code nutzen
 int get_hook_dir_scripts(const char scripts_path[PATH_MAX], char *scripts_output) {
     DIR* FD;
     struct dirent* in_file;
@@ -96,15 +99,43 @@ int get_hook_dir_scripts(const char scripts_path[PATH_MAX], char *scripts_output
         }
 
         if(S_ISREG(buffer.st_mode)) {
-            printf("%s is file\n", in_file->d_name);
+            // printf("%s is file\n", in_file->d_name);
 
             snprintf(scripts_output,
                      PATH_MAX,
                      "%s",
-                     in_file->d_name);
+                     fullpath);
         }
     }
 
     closedir(FD);
     return 1;
+}
+
+int execute_bash_script(const char scripts_path[PATH_MAX]) {
+    pid_t pid = fork();
+
+    if(pid < 0) {
+        perror("fork failed");
+        return -1;
+    }
+
+    if(pid == 0) {
+        execl("/bin/sh", "sh", scripts_path, (char *) NULL);
+
+        perror("exec failed");
+        _exit(127);
+    }
+
+    int status;
+    if(waitpid(pid, &status, 0) < 0) {
+        perror("waitpid failed");
+        return -1;
+    }
+
+    if(WIFEXITED(status)) {
+        return WEXITSTATUS(status);
+    }
+
+    return -1;
 }

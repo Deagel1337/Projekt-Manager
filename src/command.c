@@ -300,17 +300,22 @@ int cmd_switch(int argc, char **argv) {
 		return 1;
 	}
 	
-	char sript_path[PATH_MAX];
-	int scripts = get_hook_dir_scripts(resolved_path,sript_path);
+	char script_paths[10][PATH_MAX];
+	int scripts = get_hook_dir_scripts(resolved_path,script_paths);
 	
 	if(scripts == 0) {
 		printf("Error: Keine Scripts gefunden");
 	}
 	
-	printf("[DEBUG] Script Path: %s\n", sript_path);
+	for(int i = 0; i < 10; i++) {
+		char *current_path = script_paths[i];
+		
+		if(strlen(current_path)<= 0) {
+			return 0;
+		}
 
-
-	execute_bash_script(sript_path);
+		execute_bash_script(current_path);
+	}
 
 	return 0;
 }

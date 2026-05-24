@@ -67,7 +67,7 @@ bool validate_project_path(const char* input, char *resolved, size_t size) {
 }
 
 // TODO: Fehlernachrichten aus dieser Funktion entfernen und im User-Code nutzen
-int get_hook_dir_scripts(const char scripts_path[PATH_MAX], char *scripts_output) {
+int get_hook_dir_scripts(const char scripts_path[PATH_MAX], char scripts_output[10][PATH_MAX]) {
     DIR* FD;
     struct dirent* in_file;
 
@@ -76,6 +76,7 @@ int get_hook_dir_scripts(const char scripts_path[PATH_MAX], char *scripts_output
         fprintf(stderr, "Error: Failed to open input directory - %s\n", strerror(errno));
         return 0;
     }
+    int index = 0;
 
     while((in_file = readdir(FD))) {
 
@@ -101,11 +102,12 @@ int get_hook_dir_scripts(const char scripts_path[PATH_MAX], char *scripts_output
         if(S_ISREG(buffer.st_mode)) {
             // printf("%s is file\n", in_file->d_name);
 
-            snprintf(scripts_output,
+            snprintf(scripts_output[index],
                      PATH_MAX,
                      "%s",
                      fullpath);
         }
+        index++;
     }
 
     closedir(FD);

@@ -13,6 +13,6 @@ typedef struct {
 
 bool validate_project_path(const char* input, char *resolved, size_t size);
 bool normalize_path(const char* input, char* output, size_t size);
-int get_hook_dir_scripts(const char scripts_path[PATH_MAX], char *scripts_output);
+int get_hook_dir_scripts(const char scripts_path[PATH_MAX], char scripts_output[10][PATH_MAX]);
 int execute_bash_script(const char scripts_path[PATH_MAX]);
 #endif

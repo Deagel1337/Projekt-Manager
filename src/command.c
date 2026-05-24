@@ -83,6 +83,9 @@ int free_commands() {
 
 	for(int i = 0; i < commands_count; i++) {
 		Command *current_command = commands[i];
+		free(current_command->name);
+		free(current_command->short_help);
+		free(current_command->long_help);
 		free(current_command);
 	}
 

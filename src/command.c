@@ -323,6 +323,38 @@ int cmd_switch(int argc, char **argv) {
 	return 0;
 }
 
+int cmd_activate(int argc, char **argv) {
+	if (argc > 3 || argc < 2) {
+		printf("Usage: activate -i <project_index> \n");
+		return 1;
+	}
+
+	int opt, index = -1;
+	while((opt = getopt(argc, argv, "i:")) != -1) {
+		switch(opt) {
+			case 'i':
+				index = atoi(optarg);
+				if(index >= project_count) {
+					printf("Ungültiger Index. Bitte geben Sie einen gültigen Index ein!\n");
+					return 1;
+				}
+				break;
+			default:
+				printf("Usage: activate -i <project_index> \n");
+				return 1;
+		}
+	}
+
+	Project *p = get_project_index(index);
+	if(!p) {
+		printf("Usage: activate -i <project_index> \n");
+		return 1;
+	}
+
+	
+	return 0;
+}
+
 int command_main(int argc, char **argv) {
 	int ret;
 	int cmd_index = -1;

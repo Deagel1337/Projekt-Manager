@@ -11,5 +11,4 @@ typedef struct {
 void save_state(AppState *state);
 void load_state(AppState *state);
 
-
 #endif

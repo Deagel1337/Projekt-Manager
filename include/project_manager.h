@@ -5,6 +5,7 @@
 
 #define MAX_PROJECTS 10
 #define NAME_LENGTH 100
+
 typedef struct Project {
 	char name[NAME_LENGTH];
 	char path[100];

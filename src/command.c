@@ -78,7 +78,7 @@ int register_command(char *name, char *short_help, char *long_help, CommandHandl
 	return 0;
 }
 
-int free_commands() {
+int free_commands(void) {
 	if(commands_count <= 0) return 0;
 
 	for(int i = 0; i < commands_count; i++) {

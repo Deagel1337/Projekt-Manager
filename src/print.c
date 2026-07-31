@@ -10,7 +10,7 @@ void print_help() {
     printf("  delete   Löscht den Projekteintrag\n");
     printf("  ls       Zeigt alle Einträge\n");
 	printf("  edit     Bearbeitet einen Eintrag\n");
-	printf("  switch   Wechsel zum neuen Projekt");
+	printf("  switch   Wechsel zum neuen Projekt\n");
 }
 
 void print_delete_help() {
